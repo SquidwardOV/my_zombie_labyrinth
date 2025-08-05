@@ -1,11 +1,17 @@
 # game/player.py
 import pygame
+import os
 from game.settings import WIDTH, HEIGHT
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, pos):
         super().__init__()
-        self.image = pygame.image.load("assets/sprites/player.png").convert_alpha()
+
+        img_path = os.path.join("assets", "sprites", "player.png")
+        self.image = pygame.image.load(img_path).convert_alpha()
+
+        self.image = pygame.transform.smoothscale(self.image, (64, 64))
+
         self.rect = self.image.get_rect(center=pos)
         self.speed = 5
 
@@ -23,7 +29,6 @@ class Player(pygame.sprite.Sprite):
         self.move(dx, dy)
 
     def move(self, dx, dy):
-        # простая проверка границ экрана (потом заменим на коллизии с картой)
         new_rect = self.rect.move(dx, dy)
         if 0 <= new_rect.left and new_rect.right <= WIDTH:
             self.rect.x += dx
