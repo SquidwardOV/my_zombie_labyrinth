@@ -2,6 +2,7 @@
 
 import pygame
 from game.settings import WIDTH, HEIGHT, FPS
+from game.player import Player
 
 class Game:
     def __init__(self):
@@ -10,6 +11,8 @@ class Game:
         pygame.display.set_caption("Zombie Labyrinth")
         self.clock = pygame.time.Clock()
         self.running = True
+        self.player = Player(pos=(WIDTH // 2, HEIGHT // 2))
+        self.all_sprites = pygame.sprite.Group(self.player)
 
     def run(self):
         """Главный цикл игры."""
@@ -28,10 +31,9 @@ class Game:
 
     def update(self):
         """Обновление логики игры."""
-        # здесь позже будут обновляться игрок, зомби и т.п.
-        pass
+        self.all_sprites.update()
 
     def draw(self):
-        """Отрисовка на экран."""
-        self.screen.fill((30, 30, 30))  # фон, позже заменим на текстуры
+        self.all_sprites.draw(self.screen)
+        self.screen.fill((30, 30, 30))
         pygame.display.flip()
